@@ -1,0 +1,60 @@
+let proc leaf(i) =
+  { val := i, left := unit, right := unit }
+in
+let proc makeLtree(i, t) =
+  { val := i, left := t, right := unit }
+in
+let proc makeRtree(i, t) =
+  { val := i, left := unit, right := t }
+in
+let proc makeTree(i, l, r) =
+  { val := i, left := l, right := r }
+in
+let proc isLeaf(t) =
+  if t.left = unit then
+    if t.right = unit then true
+    else false
+  else false
+in
+let proc isLtree(t) =
+  if t.left = unit then false
+  else
+    if t.right = unit then true
+    else false
+in
+let proc isRtree(t) =
+  if t.left = unit then
+    if t.right = unit then false
+    else true
+  else false
+in
+let proc isLRtree(t) =
+  if t.left = unit then false
+  else
+    if t.right = unit then false
+    else true
+in
+let proc lTree(t) = t.left
+in
+let proc rTree(t) = t.right
+in
+let proc nodeVal(t) = t.val
+in
+let proc dft(t) =
+  if isLeaf(t) then write(t.val)
+  else
+    if isLtree(t) then (write(t.val); dft(t.left))
+    else
+      if isRtree(t) then (write(t.val); dft(t.right))
+      else (write(t.val); dft(t.left); dft(t.right))
+in
+let proc bft(t) =
+  write(t.val);
+  if isLeaf(t) then unit
+  else
+    if isLtree(t) then dft(t.left)
+    else
+      if isRtree(t) then dft(t.right)
+      else (dft(t.left); dft(t.right))
+in
+2025

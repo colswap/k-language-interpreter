@@ -1,0 +1,76 @@
+let proc leaf(i) =
+  { val := i, left := unit, right := unit }
+in
+let proc makeLtree(i, t) =
+  { val := i, left := t, right := unit }
+in
+let proc makeRtree(i, t) =
+  { val := i, left := unit, right := t }
+in
+let proc makeTree(i, l, r) =
+  { val := i, left := l, right := r }
+in
+let proc isLeaf(t) =
+  if t.left = unit then
+    if t.right = unit then true
+    else false
+  else false
+in
+let proc isLtree(t) =
+  if t.left = unit then false
+  else
+    if t.right = unit then true
+    else false
+in
+let proc isRtree(t) =
+  if t.left = unit then
+    if t.right = unit then false
+    else true
+  else false
+in
+let proc isLRtree(t) =
+  if t.left = unit then false
+  else
+    if t.right = unit then false
+    else true
+in
+let proc lTree(t) = t.left
+in
+let proc rTree(t) = t.right
+in
+let proc nodeVal(t) = t.val
+in
+let proc dft(t) =
+  if isLeaf(t) then write(t.val)
+  else
+    if isLtree(t) then (write(t.val); dft(t.left))
+    else
+      if isRtree(t) then (write(t.val); dft(t.right))
+      else (write(t.val); dft(t.left); dft(t.right))
+in
+let proc bft(t) =
+  write(t.val);
+  if isLeaf(t) then unit
+  else
+    if isLtree(t) then dft(t.left)
+    else
+      if isRtree(t) then dft(t.right)
+      else (dft(t.left); dft(t.right))
+in
+
+let dummy := (
+  let t1 := leaf(5) in
+  dft(t1); bft(t1); write(-1);
+  let t2 := makeLtree(1, leaf(2)) in
+  dft(t2); bft(t2); write(-1);
+  let t3 := makeRtree(1, leaf(3)) in
+  dft(t3); bft(t3); write(-1);
+  let t4 := makeTree(1, leaf(2), leaf(3)) in
+  dft(t4); bft(t4); write(-1);
+  let t5 := makeLtree(1, makeLtree(2, leaf(3))) in
+  dft(t5); bft(t5); write(-1);
+  let t6 := makeRtree(1, makeRtree(2, leaf(3))) in
+  dft(t6); bft(t6); write(-1);
+  unit
+) in
+2025

@@ -1,0 +1,11 @@
+lib: [
+  "_build/install/default/lib/k_/META"
+  "_build/install/default/lib/k_/dune-package"
+  "_build/install/default/lib/k_/opam"
+]
+bin: [
+  "_build/install/default/bin/k_"
+]
+doc: [
+  "_build/install/default/doc/k_/README.md"
+]
